@@ -34,6 +34,8 @@ element.classList.toggle( 'bar' + baz );
 element.classList.toggle( 'bar' + baz, foo || bar );
 element.className = 'foo' + bar;
 element.className = cond ? 'foo' : 'bar' + baz;
+element.className = `foo foo-${ bar }-baz`;
+element.classList.add( `foo-${ bar }` );
 new OO.ui.ButtonWidget( { classes: [ 'foo-' + bar ] } );
 new OO.ui.ButtonWidget( { classes: [ 'foo', enabled ? 'enabled' + mode : 'disabled' ] } );
 ```
@@ -68,6 +70,12 @@ $el.addClass( [ 'foo', bar ] );
 element.className = 'foo';
 element.className = someClass;
 element.className = cond ? 'foo' : 'bar';
+
+// The following classes are used here:
+// * foo-bar-baz
+// * foo-quux-baz
+element.className = `foo foo-${ bar }-baz`;
+
 element.classList.add( 'foo', 'bar' );
 element.classList.remove( 'foo', 'bar' );
 element.classList.replace( 'foo', 'bar' );
