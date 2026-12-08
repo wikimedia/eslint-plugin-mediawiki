@@ -12,33 +12,33 @@ Ensures `require`d files are in the format that is expected within [ResourceLoad
 
 ❌ Examples of **incorrect** code:
 ```js
-var foo = require( './foo' );
-var foo = require( '../foo' );
-var foo = require( 'foo.js' );
-var foo = require( './quux' );
-var foo = require( 'quux.json' );
+const foo = require( './foo' );
+const foo = require( '../foo' );
+const foo = require( 'foo.js' );
+const foo = require( './quux' );
+const foo = require( 'quux.json' );
 ```
 
 ✔️ Examples of **correct** code:
 ```js
-var foo = require();
-var foo = require( './foo.js' );
-var foo = require( './quux.json' );
-var foo = require( './virtual.json' );
-var bar = require( '../valid-package-file-require.js' );
-var foo = require( 'foo' );
-var bar = require( 'bar' );
-var foo = require( '../foo.js' );
-var foo = require( './../foo.js' );
+const foo = require();
+const foo = require( './foo.js' );
+const foo = require( './quux.json' );
+const foo = require( './virtual.json' );
+const bar = require( '../valid-package-file-require.js' );
+const foo = require( 'foo' );
+const bar = require( 'bar' );
+const foo = require( '../foo.js' );
+const foo = require( './../foo.js' );
 ```
 
 🔧 Examples of code **fixed** by this rule:
 ```js
-var foo = require( './foo' );     /* → */ var foo = require( './foo.js' );
-var foo = require( '../foo' );    /* → */ var foo = require( '../foo.js' );
-var foo = require( 'foo.js' );    /* → */ var foo = require( './foo.js' );
-var foo = require( './quux' );    /* → */ var foo = require( './quux.json' );
-var foo = require( 'quux.json' ); /* → */ var foo = require( './quux.json' );
+const foo = require( './foo' );     /* → */ const foo = require( './foo.js' );
+const foo = require( '../foo' );    /* → */ const foo = require( '../foo.js' );
+const foo = require( 'foo.js' );    /* → */ const foo = require( './foo.js' );
+const foo = require( './quux' );    /* → */ const foo = require( './quux.json' );
+const foo = require( 'quux.json' ); /* → */ const foo = require( './quux.json' );
 ```
 
 ## Resources
