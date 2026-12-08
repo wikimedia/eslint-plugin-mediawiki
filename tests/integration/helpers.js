@@ -2,7 +2,12 @@
 
 const fs = require( 'fs' );
 const path = require( 'upath' );
-const { ESLint } = require( 'eslint' );
+const { Linter } = require( 'eslint' );
+
+// The fixtures use eslintrc. In ESLint 9, the ESLint class supports only flat config.
+const ESLint = Linter.version.startsWith( '8.' ) ?
+	require( 'eslint' ).ESLint :
+	require( 'eslint/use-at-your-own-risk' ).LegacyESLint;
 
 const REPO_ROOT = path.resolve( __dirname, '..', '..' );
 const PLUGIN = require( path.join( REPO_ROOT, 'src', 'index.js' ) );
