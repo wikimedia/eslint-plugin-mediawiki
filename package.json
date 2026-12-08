@@ -38,7 +38,7 @@
 		"del-cli": "^7.0.0",
 		"eslint": "^8.57.1",
 		"eslint-config-wikimedia": "^0.32.5",
-		"eslint-docgen": "^0.8.1",
+		"eslint-docgen": "github:wikimedia/eslint-docgen#9b00c4ddb660c4ae400c945e87d66bef29664793",
 		"eslint-plugin-eslint-plugin": "^6.5.0",
 		"eslint-plugin-json-es": "^1.6.0",
 		"mocha": "^11.7.6",
