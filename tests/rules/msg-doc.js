@@ -6,6 +6,8 @@ const outdent = require( 'outdent' );
 
 const error = 'All possible message keys should be documented. See https://w.wiki/4r9a for details.';
 
+// ESLint 8 parses ES5 by default. We can remove most `ecmaVersion` options
+// when ESLint 8 support is dropped.
 const ruleTester = new RuleTester();
 ruleTester.run( 'msg-doc', rule, {
 	valid: [
@@ -95,7 +97,22 @@ ruleTester.run( 'msg-doc', rule, {
 
 		'message = ve.msg("foo-bar")',
 
-		'message = mw.msg()'
+		'message = mw.msg()',
+
+		{
+			code: 'message = mw.msg(`foo-bar`)',
+			languageOptions: { ecmaVersion: 2019 },
+			docgen: false
+		},
+
+		{
+			code: outdent`
+			// This can produce:
+			// * foo-x
+			// * foo-y
+			message = mw.msg( \`foo-\${ bar }\` )`,
+			languageOptions: { ecmaVersion: 2019 }
+		}
 	],
 	invalid: [
 		'message = mw.msg( "foo-" + bar )',
@@ -173,10 +190,14 @@ ruleTester.run( 'msg-doc', rule, {
 			// * bar-x
 			// * bar-y
 			second = mw.msg( 'bar-' + baz );
-		}`
+		}`,
 
-	].map( ( code ) => ( {
-		code: code,
+		{
+			code: 'message = mw.msg( `foo-${ bar }` )',
+			languageOptions: { ecmaVersion: 2019 }
+		}
+
+	].map( ( test ) => Object.assign( {
 		errors: [ error ]
-	} ) )
+	}, typeof test === 'string' ? { code: test } : test ) )
 } );

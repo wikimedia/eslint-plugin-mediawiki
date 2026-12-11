@@ -64,6 +64,15 @@ ruleTester.run( 'class-doc', rule, {
 			docgen: false
 		},
 		'element.className = cond ? "foo" : "bar"',
+		{
+			code: 'element.className = `foo`',
+			docgen: false
+		},
+		outdent`
+		// The following classes are used here:
+		// * foo-bar-baz
+		// * foo-quux-baz
+		element.className = \`foo foo-\${ bar }-baz\``,
 
 		// == DOM:classList ==
 		'element.classList.add("foo", "bar")',
@@ -149,6 +158,8 @@ ruleTester.run( 'class-doc', rule, {
 			// == DOM:className ==
 			'element.className = "foo" + bar',
 			'element.className = cond ? "foo" : "bar" + baz',
+			'element.className = `foo foo-${ bar }-baz`',
+			'element.classList.add(`foo-${ bar }`)',
 
 			// == OOUI ==
 			'new OO.ui.ButtonWidget( { classes: ["foo-" + bar] } )',
