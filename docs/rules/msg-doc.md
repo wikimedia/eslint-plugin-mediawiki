@@ -69,6 +69,8 @@ function foo() {
     // * bar-y
     second = mw.msg( 'bar-' + baz );
 }
+
+message = mw.msg( `foo-${ bar }` );
 ```
 
 ✔️ Examples of **correct** code:
@@ -133,6 +135,11 @@ message = mw.message( 'foo-bar' ).plain();
 message = OO.ui.deferMsg( 'foo-bar' );
 message = ve.msg( 'foo-bar' );
 message = mw.msg();
+
+// This can produce:
+// * foo-x
+// * foo-y
+message = mw.msg( `foo-${ bar }` );
 ```
 
 ## Resources

@@ -23,6 +23,9 @@ function isOfLiterals( node ) {
 		case 'Literal':
 			// Literals: 'foo'
 			return true;
+		case 'TemplateLiteral':
+			// Template literals without substitutions: `foo`
+			return node.expressions.length === 0;
 		case 'ConditionalExpression':
 			// Ternaries: cond ? 'foo' : 'bar'
 			return isOfLiterals( node.consequent ) && isOfLiterals( node.alternate );
@@ -39,6 +42,10 @@ function containsStringConcatenation( node ) {
 	}
 
 	if ( node.type === 'AssignmentExpression' && node.operator === '+=' ) {
+		return true;
+	}
+
+	if ( node.type === 'TemplateLiteral' && node.expressions.length ) {
 		return true;
 	}
 
