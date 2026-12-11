@@ -29,7 +29,7 @@ jobs:
       env:
         CI: true
 
-  eslint-9:
+  eslint-8:
     runs-on: ubuntu-latest
 
     steps:
@@ -38,12 +38,10 @@ jobs:
       uses: actions/setup-node@v6
       with:
         node-version: 24.x
-    - name: npm install, and test rules with ESLint 9
-      # TODO: Run all tests with ESLint 9, once the integration tests and this
-      # repo's lint config use flat config (requires eslint-config-wikimedia)
+    - name: npm install, and test with ESLint 8
       run: |
         npm ci
-        npm install --no-save --legacy-peer-deps eslint@9
-        npx mocha --reporter dot tests/ tests/rules/
+        npm install --no-save --legacy-peer-deps eslint@8
+        npx mocha --reporter dot tests/ tests/rules/ tests/integration/
       env:
         CI: true
