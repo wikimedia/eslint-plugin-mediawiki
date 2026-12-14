@@ -25,7 +25,17 @@ ruleTester.run( 'no-vue-dynamic-i18n', rule, {
 	].map( ( code ) => ( {
 		code,
 		filename: testFileName
-	} ) ),
+	} ) ).concat( [
+		// Input from a parser other than vue-eslint-parser
+		{
+			code: '{ "msgkey": "foo" }',
+			languageOptions: {
+				parser: require( 'eslint-plugin-json-es' ),
+				ecmaVersion: 2019
+			},
+			docgen: false
+		}
+	] ),
 
 	invalid: [
 		'<template><p>{{ $i18n( msgkey ) }}</p></template>',

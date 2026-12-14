@@ -20,7 +20,7 @@
 		"doc": "del-cli docs/rules/* && cross-env DOCGEN=1 mocha --reporter dot tests/rules/** && eslint-docgen-build-readme",
 		"build": "npm run doc"
 	},
-	"engine": {
+	"engines": {
 		"node": ">=22"
 	},
 	"files": [
@@ -43,7 +43,7 @@
 		"eslint-plugin-json-es": "^1.6.0",
 		"mocha": "^11.7.6",
 		"outdent": "^0.8.0",
-		"vue-eslint-parser": "^9.4.3"
+		"vue-eslint-parser": "^10.5.1"
 	},
 	"bugs": {
 		"url": "https://github.com/wikimedia/eslint-plugin-mediawiki/issues"

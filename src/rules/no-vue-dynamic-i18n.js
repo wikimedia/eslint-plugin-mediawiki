@@ -1,6 +1,6 @@
 'use strict';
 
-const vueUtils = require( 'eslint-plugin-vue/lib/utils' );
+const utils = require( '../utils.js' );
 
 module.exports = {
 	meta: {
@@ -15,7 +15,12 @@ module.exports = {
 		}
 	},
 	create( context ) {
-		return vueUtils.defineTemplateBodyVisitor( context, {
+		const parserServices = utils.getSourceCode( context ).parserServices;
+		// Only vue-eslint-parser gives this function, so skip other files.
+		if ( !parserServices.defineTemplateBodyVisitor ) {
+			return {};
+		}
+		return parserServices.defineTemplateBodyVisitor( {
 			"VExpressionContainer CallExpression[callee.name='$i18n']"( node ) {
 				if ( node.arguments.length > 0 && node.arguments[ 0 ].type !== 'Literal' ) {
 					context.report( { node, messageId: 'dynamic-i18n' } );
