@@ -1,5 +1,17 @@
 # eslint-plugin-mediawiki release history
 
+## v0.9.0
+* [BREAKING CHANGE] Drop Node 20 support (James D. Forrester)
+* [BREAKING CHANGE] Increase ESLint peerDependency from 5.0.0 to 8.37.0 (Ed Sanders)
+
+—
+* Rule fix: `class-doc` / `msg-doc`: Detect names and keys built with template literals (Ed Sanders)
+* Rule fix: `no-vue-dynamic-i18n`: Do not require eslint-plugin-vue (James D. Forrester)
+
+—
+* build: Use ESLint 9 and flat config for linting this repo (Ed Sanders)
+* build: Upgrade eslint-docgen from ^0.8.1 to ^0.9.0 (Ed Sanders)
+
 ## v0.8.4
 * Add flat config versions of the `common` and `vue` configs (Ed Sanders)
 * Rule fix: `class-doc`/`msg-doc`: Avoid return statement crash (missusk)
