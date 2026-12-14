@@ -17,7 +17,7 @@ Require `defineComponent()` calls or `// @vue/component` directives to trigger e
 </template>
 <script>
 module.exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -26,7 +26,7 @@ module.exports = {};
 // @vue/component
 
 module.exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -34,14 +34,14 @@ module.exports = {};
 <script>
 module.exports = {};
 // @vue/component
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
 </template>
 <script>
 module.exports = notDefineComponent( {} );
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -49,7 +49,7 @@ module.exports = notDefineComponent( {} );
 <script>
 const { defineComponent } = require( 'vue' );
 module.exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -68,7 +68,7 @@ module.exports = {};
 <script>
 // @vue/component
 module.exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -76,14 +76,14 @@ module.exports = {};
 <script>
 /* @vue/component */
 module.exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
 </template>
 <script>
 module.exports = defineComponent( {} );
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -91,28 +91,28 @@ module.exports = defineComponent( {} );
 <script>
 // @vue/component
 module.exports = exports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
 </template>
 <script>
 module.exports = exports = defineComponent( {} );
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
 </template>
 <script>
 module.exports += 5;
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
 </template>
 <script>
 module.imports = {};
-</script>;
+</script>
 
 <template>
     <p>Placeholder...</p>
@@ -129,8 +129,8 @@ foo.exports = {};
 </template>                                   /* → */ </template>
 <script>                                      /* → */ <script>
 module.exports = {};                          /* → */ const { defineComponent } = require( 'vue' );
-</script>;                                    /* → */ module.exports = defineComponent( {} );
-                                              /* → */ </script>;
+</script>                                     /* → */ module.exports = defineComponent( {} );
+                                              /* → */ </script>
 
 <template>                                    /* → */ <template>
     <p>Placeholder...</p>                     /* → */     <p>Placeholder...</p>
@@ -139,8 +139,8 @@ module.exports = {};                          /* → */ const { defineComponent 
 // @vue/component                             /* → */ // @vue/component
                                               /* → */
 module.exports = {};                          /* → */ const { defineComponent } = require( 'vue' );
-</script>;                                    /* → */ module.exports = defineComponent( {} );
-                                              /* → */ </script>;
+</script>                                     /* → */ module.exports = defineComponent( {} );
+                                              /* → */ </script>
 
 <template>                                    /* → */ <template>
     <p>Placeholder...</p>                     /* → */     <p>Placeholder...</p>
@@ -148,8 +148,8 @@ module.exports = {};                          /* → */ const { defineComponent 
 <script>                                      /* → */ <script>
 module.exports = {};                          /* → */ const { defineComponent } = require( 'vue' );
 // @vue/component                             /* → */ module.exports = defineComponent( {} );
-</script>;                                    /* → */ // @vue/component
-                                              /* → */ </script>;
+</script>                                     /* → */ // @vue/component
+                                              /* → */ </script>
 
 <template>                                    /* → */ <template>
     <p>Placeholder...</p>                     /* → */     <p>Placeholder...</p>
@@ -157,7 +157,7 @@ module.exports = {};                          /* → */ const { defineComponent 
 <script>                                      /* → */ <script>
 const { defineComponent } = require( 'vue' ); /* → */ const { defineComponent } = require( 'vue' );
 module.exports = {};                          /* → */ module.exports = defineComponent( {} );
-</script>;                                    /* → */ </script>;
+</script>                                     /* → */ </script>
 
 <template>                                    /* → */ <template>
     <p>Placeholder...</p>                     /* → */     <p>Placeholder...</p>
